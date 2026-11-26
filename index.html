@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas Balboa | Libros, sillón y ropa a buen precio</title>
+  <meta name="description" content="Ventas Balboa: lote de libros, sillón y saco de ropa por falta de espacio. Precios en CLP y retiro en persona.">
+  <style>
+    :root {
+      --madera: #3a271c;
+      --madera-clara: #5b4233;
+      --crema: #f4efe7;
+      --blanco: #fffdf9;
+      --arena: #d4bea3;
+      --texto: #2b2520;
+      --gris: #756b62;
+      --verde: #4f765b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--crema);
+      color: var(--texto);
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--madera), var(--madera-clara));
+      color: var(--blanco);
+      text-align: center;
+      padding: 52px 20px 40px;
+      border-bottom: 6px solid var(--arena);
+    }
+    header h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; }
+    header p { max-width: 650px; margin: 14px auto 0; color: #eee7de; }
+
+    .aviso {
+      background: var(--arena);
+      color: var(--madera);
+      text-align: center;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .contenedor { max-width: 1100px; margin: 0 auto; padding: 38px 20px 55px; }
+    h2 {
+      color: var(--madera);
+      border-bottom: 3px solid var(--arena);
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 22px;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+    .producto {
+      background: var(--blanco);
+      border: 1px solid #ded4c7;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 5px 16px rgba(58, 39, 28, .10);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .producto:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(58, 39, 28, .16); }
+
+    .sin-foto {
+      height: 180px;
+      background: #e8dfd3;
+      display: grid;
+      place-items: center;
+      font-size: 3.6rem;
+      border-bottom: 5px solid var(--madera-clara);
+    }
+    .producto-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .producto h3 { color: var(--madera); font-size: 1.18rem; margin-bottom: 8px; }
+    .desc { color: var(--gris); font-size: .92rem; flex: 1; margin-bottom: 14px; }
+    .precio { color: var(--madera); font-size: 1.55rem; font-weight: 800; margin-bottom: 12px; }
+    .precio small { display: block; color: var(--gris); font-size: .75rem; font-weight: 500; }
+
+    .btn {
+      background: var(--verde);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 8px;
+      padding: 11px;
+      font-weight: 700;
+    }
+    .btn:hover { background: #3d6047; }
+
+    .info {
+      background: var(--blanco);
+      border: 1px solid #ded4c7;
+      border-radius: 14px;
+      margin-top: 42px;
+      padding: 24px;
+      box-shadow: 0 5px 16px rgba(58, 39, 28, .07);
+    }
+    .info ul { list-style: none; }
+    .info li { margin-bottom: 11px; }
+    .info li strong { color: var(--madera); }
+    .info a { color: var(--verde); font-weight: 700; text-decoration: none; }
+
+    .contacto {
+      background: linear-gradient(135deg, var(--madera), var(--madera-clara));
+      color: var(--blanco);
+      text-align: center;
+      padding: 42px 20px;
+    }
+    .contacto h2 { color: var(--blanco); }
+    .contacto p { margin-bottom: 18px; }
+    .botones-contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .botones-contacto a {
+      background: var(--blanco);
+      color: var(--madera);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer { background: #2e2118; color: #dfd5ca; text-align: center; padding: 20px; font-size: .85rem; }
+
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 32px; }
+      .sin-foto { height: 160px; font-size: 3rem; }
+      .contenedor { padding-inline: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ventas Balboa 🏠➡️💸</h1>
+    <p>Me quedé sin espacio en casa. Todo en buen estado, a buen precio y listo para retirar. ¡Se puede conversar!</p>
+  </header>
+
+  <div class="aviso">⚡ Precios en CLP · Máximo $30.000 · Retiro en persona · Pago efectivo o transferencia</div>
+
+  <main class="contenedor">
+    <h2>Lo que tengo disponible</h2>
+
+    <div class="productos">
+      <article class="producto">
+        <div class="sin-foto" aria-hidden="true">📚</div>
+        <div class="producto-info">
+          <h3>Lote de libros (10 unidades)</h3>
+          <p class="desc">Novelas y libros de historia. Todos en buen estado, poco uso. Ideal para leer o revender.</p>
+          <div class="precio">$15.000 <small>Precio conversable</small></div>
+          <a class="btn" href="https://wa.me/56976689230?text=Hola,%20me%20interesa%20el%20lote%20de%20libros%20de%20$15.000%20(Ventas%20Balboa)" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="sin-foto" aria-hidden="true">🛋️</div>
+        <div class="producto-info">
+          <h3>Sillón de 2 cuerpos</h3>
+          <p class="desc">Sillón cómodo, tela gris, sin roturas. <strong>Está sucio</strong>, ideal para quien lo quiera limpiar o tapizar. Se entrega tal cual.</p>
+          <div class="precio">$5.000 <small>Precio conversable</small></div>
+          <a class="btn" href="https://wa.me/56976689230?text=Hola,%20me%20interesa%20el%20sill%C3%B3n%20de%20$5.000%20(Ventas%20Balboa)" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="sin-foto" aria-hidden="true">👕</div>
+        <div class="producto-info">
+          <h3>Saco de ropa</h3>
+          <p class="desc">Saco con ropa variada en buen estado (tallas surtidas). Ideal para revender o regalar. Se entrega limpio.</p>
+          <div class="precio">$20.000 <small>Precio conversable</small></div>
+          <a class="btn" href="https://wa.me/56976689230?text=Hola,%20me%20interesa%20el%20saco%20de%20ropa%20de%20$20.000%20(Ventas%20Balboa)" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="info">
+      <h2>Información de retiro y contacto</h2>
+      <ul>
+        <li><strong>📍 Dirección:</strong> Gath y Chávez 2441</li>
+        <li><strong>📞 Teléfono / WhatsApp:</strong> <a href="https://wa.me/56976689230" target="_blank" rel="noopener">+56 9 7668 9230</a></li>
+        <li><strong>✉️ Correo:</strong> <a href="mailto:vivybalboa@gmail.com">vivybalboa@gmail.com</a></li>
+        <li><strong>💵 Moneda:</strong> Pesos chilenos (CLP) · Precio máximo $30.000</li>
+        <li><strong>🤝 Retiro:</strong> En persona, coordinando por WhatsApp</li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="contacto">
+    <h2>¿Te interesa algo? ¡Hablemos!</h2>
+    <p>Escríbeme por WhatsApp o correo y coordinamos el retiro.</p>
+    <div class="botones-contacto">
+      <a href="https://wa.me/56976689230?text=Hola,%20vi%20Ventas%20Balboa%20y%20me%20interesa%20algo" target="_blank" rel="noopener">💬 WhatsApp +56 9 7668 9230</a>
+      <a href="mailto:vivybalboa@gmail.com">✉️ vivybalboa@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>Ventas Balboa · Gath y Chávez 2441 · Precios en CLP</footer>
+</body>
+</html>
